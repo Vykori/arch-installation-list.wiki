@@ -47,3 +47,11 @@ Exec = /usr/bin/paccache -ruk0
 The configuration file for cpupower is located in /etc/default/cpupower. This configuration file is read by a bash script in /usr/lib/systemd/scripts/cpupower which is activated by systemd with cpupower.service. You may want to enable cpupower.service to start at boot. 
 
 [tlp] can also be used for cpu performance adjustments, and it's great for laptops that go on and off of battery power. https://wiki.archlinux.org/index.php/TLP
+
+## good packages
+Here's a growing list of good general-purpose utilities to install last, if it isn't already installed yet:
+
+neofetch (shows system stats and specs)  
+ethtool (used to configure wake-on-LAN and other network driver/hardware related settings)  
+lsb-release (shows your LSB version)  
+smartmontools (controls and monitors S.M.A.R.T. features on your drives)  
