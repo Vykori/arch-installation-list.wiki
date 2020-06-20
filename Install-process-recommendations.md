@@ -1,17 +1,53 @@
 This was created for my own reference when installing Arch, to remember what my favorite settings were. You can use these settings too, but I'd recommend deciding things for yourself while following the [official installation guide](https://wiki.archlinux.org/index.php/Installation_guide)
 
-This assumes you've already gotten the latest Archiso media booted and running, and got a working internet connection. This walkthrough starts at the point where your actions will affect the final installation of Arch Linux.
+This assumes you've already gotten the latest Archiso media booted and running, and a working internet connection. This walkthrough starts at the point where your actions will affect the final installation of Arch Linux.
 
-update system clock:
-`timedatectl set-ntp true`
+## Installation
+
+update system clock:  
+```
+timedatectl set-ntp true
+```
+
+You can use fdisk (gdisk is also pre-installed in the archiso if you prefer it) to format your drive however you prefer.  
+Details on this process are explained in the [installation guide](https://wiki.archlinux.org/index.php/Installation_guide#Partition_the_disks)  
+Here is an example setup, where I'm partitioning my `/dev/sda` drive with a simple single root partition.  
+```
+root@archiso ~ # fdisk /dev/sda
+
+Welcome to fdisk (util-linux 2.35.1).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS disklabel with disk identifier 0xafbaf2e2.
+
+Command (m for help): n
+Partition type
+   p   primary (0 primary, 0 extended, 4 free)
+   e   extended (container for logical partitions)
+Select (default p):
+Partition number (1-4, default 1):
+First sector (2048-34084927, default 2048):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-34084927, default 34084927):
+
+Created a new partition 1 of type 'Linux' and of size 16.3 GiB.
+
+Command (m for help): w
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+```
+
  
-assuming your drive is already partitioned, here is how you can wipe and prepare those partitions:
+here is how you can wipe and prepare those partitions:  
 ```
 mkfs.fat -F32 -n BOOT [your efi partition]
 mkfs.ext4 [your root partition]
 mkswap -L swap [your swap partition]
 swapon [your swap partition]
 ```
+
 mount the partitions:
 ```
         mount /dev/sda2 /mnt
