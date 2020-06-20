@@ -4,7 +4,10 @@ This assumes you've already gotten the latest (as of June 2020) Archiso media bo
 
 # Installation  
 ## System clock  
-update system clock and activate network time synchronization (NTP) service:  
+updating the system clock and activating the network time synchronization (NTP) service is recommended. This can be done with this command: `timedatectl set-ntp true`  
+You can check the status of your time synchronization by running this command: `timedatectl status`
+
+Here's an example of how this step looked for me:  
 ```
 root@archiso ~ # timedatectl set-ntp true
 root@archiso ~ # timedatectl status
@@ -19,7 +22,7 @@ System clock synchronized: yes
 
 
 ## Partitions  
-This guide does not cover disk encryption or other advanced setup topics. If you need those, follow the [installation guide](https://wiki.archlinux.org/index.php/Installation_guide)
+This reference does not cover disk encryption or other advanced setup topics. If you need those, follow the [installation guide](https://wiki.archlinux.org/index.php/Installation_guide)
 
 You can use `fdisk` (or other available tools) to partition your installation drive, if it isn't already partitioned.  
 Here is an example setup where I'm partitioning my unpartitioned `/dev/sda` drive with a simple 512MB efi partition, and fill the rest with the main linux file system partition.  
