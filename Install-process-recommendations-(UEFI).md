@@ -24,7 +24,11 @@ System clock synchronized: yes
 ## Partitions  
 This reference does not cover disk encryption or other advanced setup topics. If you need those, follow the [installation guide](https://wiki.archlinux.org/index.php/Installation_guide)
 
-You can use `fdisk` (or other available tools) to partition your installation drive, if it isn't already partitioned.  
+You can use `fdisk` (or other available tools, such as `parted`) to partition your installation drive, if it isn't already partitioned.  
+First, you will need to know what your installation disk is called. You can do this by running this command: `fdisk -l`  
+You can ignore the items ending with `rom`, `loop`, or `airoot`. The other items should be the disks installed in your system.  
+Now you can start the interactive disk partitioning interface with this command: `fdisk [the disk you want to install Arch on]`
+
 Here is an example setup where I'm partitioning my unpartitioned `/dev/sda` drive with a simple 512MB efi partition, and fill the rest with the main linux file system partition.  
 ```
 root@archiso ~ # fdisk /dev/sda
@@ -114,7 +118,7 @@ root@archiso ~ # mount /dev/sda1 /mnt/efi
 First, consider backing up your mirrorlist file with this command: `cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.backup`  
 You can later restore your backup, if anything goes wrong, with this command: `cp /etc/pacman.d/mirrorlist.backup /etc/pacman.d/mirrorlist`
 
-The command described below requires a tool from the `pacman-contrib` package. It can be installed with this command: `pacman -Sy pacman-contrib`  
+The command described below requires the `rankmirrors` command, from the `pacman-contrib` package. It can be installed with this command: `pacman -Sy pacman-contrib`  
 If this command causes issues, especially if your archiso is not the latest version, consider performing a full system upgrade with this command: `pacman -Syyu`
 
 This command (when run as root) will automatically fetch and start using the 5 fastest available mirrors in the US that support HTTPS: `curl -s "https://www.archlinux.org/mirrorlist/?country=US&protocol=https&use_mirror_status=on" | sed -e 's/^#Server/Server/' -e '/^#/d' | rankmirrors -n 5 - > /etc/pacman.d/mirrorlist`  
@@ -126,8 +130,9 @@ You can check the result with this command: `less -FX /etc/pacman.d/mirrorlist`
 We will now install the base packages needed for the system to boot on it's own.  
 This can be done by running this: `pacstrap /mnt base linux linux-firmware`
 
-I personally prefer to install many eventually needed packages at this step, to reduce future steps. Here is my preferred version of this command: `pacstrap /mnt linux linux-firmware base base-devel man-db man-pages texinfo nano grub efibootmgr dhcpcd`  
-Do note that if you later install a network manager, I would recommend uninstalling dhcpcd afterwards just to reduce clutter.
+I personally prefer to install many eventually needed packages at this step, to reduce future steps. Here is my preferred version of this command: `pacstrap /mnt linux linux-firmware base base-devel man-db man-pages texinfo nano grub efibootmgr networkmanager`  
+Note that `nano` and `networkmanager` are just my personal preferences, since they're simple and very common.
+Also note that networkmanager is installed, but doesn't have it's services enabled yet. Later in the installation process, we will need to enable and start it before our internet connection will work.
 
 ## Configure the system
 At this point, the installation guide is also a simple and fast checklist. You can just follow their "Configure the system" instructions, but stop before installing a boot loader if you would like to continue following my checklist.
