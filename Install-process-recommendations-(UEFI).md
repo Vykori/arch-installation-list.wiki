@@ -98,7 +98,7 @@ Writing inode tables: done
 Writing superblocks and filesystem accounting information: done
 ```
 
-Mount the partitions.
+## Mount the partitions.
 This can be done with the following commands, but you may choose to use different locations.
 
 Mount main filesystem partition: `mount [filesystem partition] /mnt`  
