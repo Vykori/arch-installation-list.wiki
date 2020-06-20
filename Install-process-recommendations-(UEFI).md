@@ -1,6 +1,6 @@
 This was created for my own reference when installing Arch, to remember what my favorite settings were. You can use these settings too, but I'd recommend deciding things for yourself while following the [official installation guide](https://wiki.archlinux.org/index.php/Installation_guide)
 
-This assumes you've already gotten the latest Archiso media booted under UEFI (for a UEFI installation of Arch Linux), and a working internet connection. This walkthrough starts at the point where your actions will affect the final installation of Arch Linux.
+This assumes you've already gotten the latest Archiso media booted under UEFI (for a UEFI installation of Arch Linux), and other devices connected and working, including your keyboard and an internet connection. This walkthrough starts at the point where your actions will affect the final UEFI installation of Arch Linux.
 
 # Installation  
 ## System clock  
@@ -19,9 +19,10 @@ System clock synchronized: yes
 
 
 ## Partitions  
-You can use fdisk (or other available tools) to partition your installation drive, if it isn't already partitioned. 
-Details on this process are explained in the [installation guide](https://wiki.archlinux.org/index.php/Installation_guide#Partition_the_disks)  
-Here is an example setup where I'm partitioning my unpartitioned `/dev/sda` drive with a simple 512MB efi partition, and fill the rest with the main linux partition.  
+This guide does not cover disk encryption or other advanced setup topics. If you need those, follow the [installation guide](https://wiki.archlinux.org/index.php/Installation_guide)
+
+You can use `fdisk` (or other available tools) to partition your installation drive, if it isn't already partitioned.  
+Here is an example setup where I'm partitioning my unpartitioned `/dev/sda` drive with a simple 512MB efi partition, and fill the rest with the main linux file system partition.  
 ```
 root@archiso ~ # fdisk /dev/sda
 
@@ -97,59 +98,45 @@ Mount main filesystem partition: `mount [filesystem partition] /mnt`
 Create EFI sub-directory: `mkdir /mnt/efi`  
 Mount EFI partition to new susb-directory: `mount [efi partition] /mnt/efi`  
 
-This step looked like this:
+This step looked like this for me:
 ```
 root@archiso ~ # mount /dev/sda2 /mnt
 root@archiso ~ # mkdir /mnt/efi
 root@archiso ~ # mount /dev/sda1 /mnt/efi
 ```
 
-## The rest of this document is in development. Please don't use it.
+## Pacman Mirrors
+`pacman` is used to download and install software from mirrors on the internet. Refining your list of mirrors can be done semi-automatically and can help the next commands download software much faster. The [full explanation and process](https://wiki.archlinux.org/index.php/Mirrors#Sorting_mirrors) is helpful if you would like to customize this step further.
 
+First, consider backing up your mirrorlist file with this command: `cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.backup`  
+You can later restore your backup, if anything goes wrong, with this command: `cp /etc/pacman.d/mirrorlist.backup /etc/pacman.d/mirrorlist`
 
+The command described below requires a tool from the `pacman-contrib` package. It can be installed with this command: `pacman -Sy pacman-contrib`  
+If this command causes issues, especially if your archiso is not the latest version, consider performing a full system upgrade with this command: `pacman -Syyu`
 
-```
-    # default mirrors are already fast, mirror list refinement can be skipped
-    # install initial packages:
-        pacstrap /mnt base linux linux-firmware nano
-    # generate fstab:
-        genfstab -p /mnt >> /mnt/etc/fstab
-    # change root into the new system:
-        arch-chroot /mnt
- 
-# Initial setup
- 
-    # set the time zone and other time shit:
-        ln -sf /usr/share/zoneinfo/US/Pacific /etc/localtime
-        hwclock --systohc
-    # set up locales by uncommenting "en_US.UTF-8 UTF-8" in this file (opened with nano in this example):
-        nano /etc/locale.gen
-    # save changes with CTRL+X, Y, Enter
-    # then generate stuff:
-        locale-gen
-    # make a new file:
-        nano /etc/locale.conf
-    # add this line to that file:
-        LANG=en_US.UTF-8
-    # save changes and exit
-    # create a hostname file:
-        nano /etc/hostname
-    # write your desired computer name (like "niklaptop"), save changes
-    # add matching entries to /etc/hosts, here's an example file:
-        # 127.0.0.1     localhost
-        # ::1           localhost
-        # 127.0.1.1     niklaptop.localdomain   niklaptop
-    # set your password for the root account:
-        passwd
-    # install and set up boot tools:
-        pacman -S grub efibootmgr intel-ucode
-        grub-install /dev/sda
-        grub-mkconfig -o /boot/grub/grub.cfg
-    # Install additional packages that you might need (base-devel is a group with lots of useful stuff):
-        pacman -S dhcpcd man-db man-pages texinfo base-devel
- 
-# Omg, will it boot?!
- 
+This command (when run as root) will automatically fetch and start using the 5 fastest available mirrors in the US that support HTTPS: `curl -s "https://www.archlinux.org/mirrorlist/?country=US&protocol=https&use_mirror_status=on" | sed -e 's/^#Server/Server/' -e '/^#/d' | rankmirrors -n 5 - > /etc/pacman.d/mirrorlist`  
+It may take a moment to run this command, because `rankmirrors` needs to test the speed of multiple servers.
+
+You can check the result with this command: `less -FX /etc/pacman.d/mirrorlist`  
+
+## Installing initial packages
+We will now install the base packages needed for the system to boot on it's own.  
+This can be done by running this: `pacstrap /mnt base linux linux-firmware`
+
+I personally prefer to install many eventually needed packages at this step, to reduce future steps. Here is my preferred version of this command: `pacstrap /mnt linux linux-firmware base base-devel man-db man-pages texinfo nano grub efibootmgr dhcpcd`  
+Do note that if you later install a network manager, I would recommend uninstalling dhcpcd afterwards just to reduce clutter.
+
+## Configure the system
+At this point, the installation guide is also a simple and fast checklist. You can just follow their "Configure the system" instructions, but stop before installing a boot loader if you would like to continue following my checklist.
+
+https://wiki.archlinux.org/index.php/Installation_guide#Configure_the_system
+
+# The rest of this document is in development. Please don't follow it yet.
+
+## Installing and configuring GRUB
+TODO
+
+``` 
     # exit your changeroot:
         exit
     # unmount system mount points:
