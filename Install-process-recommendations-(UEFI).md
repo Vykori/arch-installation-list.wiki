@@ -1,17 +1,25 @@
 This was created for my own reference when installing Arch, to remember what my favorite settings were. You can use these settings too, but I'd recommend deciding things for yourself while following the [official installation guide](https://wiki.archlinux.org/index.php/Installation_guide)
 
-This assumes you've already gotten the latest Archiso media booted and running, and a working internet connection. This walkthrough starts at the point where your actions will affect the final installation of Arch Linux.
+This assumes you've already gotten the latest Archiso media booted under UEFI (for a UEFI installation of Arch Linux), and a working internet connection. This walkthrough starts at the point where your actions will affect the final installation of Arch Linux.
 
 ## Installation
 
-update system clock:  
+update system clock and activate network time synchronization (NTP) service:  
 ```
-timedatectl set-ntp true
+root@archiso ~ # timedatectl set-ntp true
+root@archiso ~ # timedatectl status
+               Local time: Sat 2020-06-20 07:24:01 UTC
+           Universal time: Sat 2020-06-20 07:24:01 UTC
+                 RTC time: Sat 2020-06-20 07:24:01 UTC
+                Time Zone: UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
 ```
 
-You can use fdisk (gdisk is also pre-installed in the archiso if you prefer it) to format your drive however you prefer.  
+You can use fdisk to partition your installation drive, if it isn't already partitioned. 
 Details on this process are explained in the [installation guide](https://wiki.archlinux.org/index.php/Installation_guide#Partition_the_disks)  
-Here is an example setup, where I'm partitioning my `/dev/sda` drive with a simple single root partition.  
+Here is an example setup where I'm partitioning my unpartitioned `/dev/sda` drive with a simple 512MB efi partition, and fill the rest with the main linux partition.  
 ```
 root@archiso ~ # fdisk /dev/sda
 
@@ -22,16 +30,28 @@ Be careful before using the write command.
 Device does not contain a recognized partition table.
 Created a new DOS disklabel with disk identifier 0xafbaf2e2.
 
+Command (m for help): g
+Created a new GPT disklabel (GUID: blah-blah-blah-I-don't-want-to-type-a-guid-manually).
+
 Command (m for help): n
-Partition type
-   p   primary (0 primary, 0 extended, 4 free)
-   e   extended (container for logical partitions)
-Select (default p):
-Partition number (1-4, default 1):
+Partition number (1-128, default 1):
+First sector (2048-34084927, default 2048):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-34084927, default 34084927): +512M
+
+Created a new partition 1 of type 'Linux filesystem' and of size 512 MiB.
+
+Command (m for help): t
+
+Selected partition 1
+Partition type (type L to list all types): 1
+Changed type of partition 'Linux Filesystem' to 'EFI System'.
+
+Command (m for help): n
+Partition number (2-128, default 2):
 First sector (2048-34084927, default 2048):
 Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-34084927, default 34084927):
 
-Created a new partition 1 of type 'Linux' and of size 16.3 GiB.
+Created a new partition 1 of type 'Linux filesystem' and of size 15.8 GiB.
 
 Command (m for help): w
 The partition table has been altered.
@@ -39,8 +59,7 @@ Calling ioctl() to re-read partition table.
 Syncing disks.
 ```
 
- 
-here is how you can wipe and prepare those partitions:  
+here are the different commands to format (erase and prepare) your different partition types:  
 ```
 mkfs.fat -F32 -n BOOT [your efi partition]
 mkfs.ext4 [your root partition]
