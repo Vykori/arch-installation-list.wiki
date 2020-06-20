@@ -1,4 +1,4 @@
-This was created for my own reference when installing Arch, to remember what my favorite settings were. You can use these settings too, but I'd recommend deciding things for yourself while following the [official installation guide](https://wiki.archlinux.org/index.php/Installation_guide)
+This was created for my own reference when installing Arch, to remember what my favorite settings were. You can use these settings too, especially if you need examples to help understand the install process. But I'd recommend deciding things for yourself while following the [official installation guide](https://wiki.archlinux.org/index.php/Installation_guide) where possible.
 
 This assumes you've already gotten the latest Archiso media booted under UEFI (for a UEFI installation of Arch Linux), and other devices connected and working, including your keyboard and an internet connection. This walkthrough starts at the point where your actions will affect the final UEFI installation of Arch Linux.
 
