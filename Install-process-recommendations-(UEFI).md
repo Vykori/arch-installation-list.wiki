@@ -130,9 +130,8 @@ You can check the result with this command: `less -FX /etc/pacman.d/mirrorlist`
 We will now install the base packages needed for the system to boot on it's own.  
 This can be done by running this: `pacstrap /mnt base linux linux-firmware`
 
-I personally prefer to install many eventually needed packages at this step, to reduce future steps. Here is my preferred version of this command: `pacstrap /mnt linux linux-firmware base base-devel man-db man-pages texinfo nano grub efibootmgr networkmanager`  
-Note that `nano` and `networkmanager` are just my personal preferences, since they're simple and very common.
-Also note that networkmanager is installed, but doesn't have it's services enabled yet. Later in the installation process, we will need to enable and start it before our internet connection will work.
+I personally prefer to install many eventually needed packages at this step, to reduce future steps. Here is my version of this command, which installs my preferred tools: `pacstrap /mnt linux linux-firmware base base-devel man-db man-pages texinfo nano grub efibootmgr os-prober networkmanager`  
+Note that networkmanager is installed, but doesn't have it's services enabled yet. Later in the installation process, we will need to enable and start it before our internet connection will work.
 
 ## Configure the system
 At this point, the installation guide is also a simple and fast checklist. You can just follow their "Configure the system" instructions, but stop before installing a boot loader if you would like to continue following my checklist.
