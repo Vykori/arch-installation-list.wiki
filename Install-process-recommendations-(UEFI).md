@@ -2,8 +2,8 @@ This was created for my own reference when installing Arch, to remember what my 
 
 This assumes you've already gotten the latest Archiso media booted under UEFI (for a UEFI installation of Arch Linux), and a working internet connection. This walkthrough starts at the point where your actions will affect the final installation of Arch Linux.
 
-## Installation
-
+# Installation  
+## System clock  
 update system clock and activate network time synchronization (NTP) service:  
 ```
 root@archiso ~ # timedatectl set-ntp true
@@ -17,7 +17,9 @@ System clock synchronized: yes
           RTC in local TZ: no
 ```
 
-You can use fdisk to partition your installation drive, if it isn't already partitioned. 
+
+## Partitions  
+You can use fdisk (or other available tools) to partition your installation drive, if it isn't already partitioned. 
 Details on this process are explained in the [installation guide](https://wiki.archlinux.org/index.php/Installation_guide#Partition_the_disks)  
 Here is an example setup where I'm partitioning my unpartitioned `/dev/sda` drive with a simple 512MB efi partition, and fill the rest with the main linux partition.  
 ```
@@ -59,22 +61,52 @@ Calling ioctl() to re-read partition table.
 Syncing disks.
 ```
 
+## Formatting your partitions  
 here are the different commands to format (erase and prepare) your different partition types:  
+
+EFI partition (must be fat32): `mkfs.fat -F32 -n BOOT [your efi partition]`  
+Root/home/other linux partition(s) (ext4 is most common): `mkfs.ext4 [your system partition]`  
+Your swap partition (if applicable): `mkswap -L swap [your swap partition]` and `swapon [your swap partition]`  
+
+Continuing my ongoing example, this step looked like this for me:  
 ```
-mkfs.fat -F32 -n BOOT [your efi partition]
-mkfs.ext4 [your root partition]
-mkswap -L swap [your swap partition]
-swapon [your swap partition]
+root@archiso ~ # fdisk /dev/sda -l
+[unneeded info]
+
+Device       Start     End   Sectors  Size Type
+/dev/sda1     2048  1050623  1048576  512M EFI System
+/dev/sda2  1050624 34084894 33034271 15.8G Linux filesystem
+root@archiso ~ # mkfs.fat -F32 -n BOOT /dev/sda1
+mkfs.fat 4.1 (2017-01-24)
+root@archiso ~ # mkfs.ext4 /dev/sda2
+mke2fs 1.45.6 (20-Mar-2020)
+Creating filesystem with 4128768 4k blocks and 1034208 inodes
+Filesystem UUID: blah-blah-blah-I-don't-want-to-type-a-guid-manually
+superblock backup stored on blocks:
+        [bunch of numbers]
+
+Allocating group tables: done
+Writing inode tables: done
+Writing superblocks and filesystem accounting information: done
 ```
 
-mount the partitions:
+Mount the partitions.
+This can be done with the following commands, but you may choose to use different locations.
+
+Mount main filesystem partition: `mount [filesystem partition] /mnt`  
+Create EFI sub-directory: `mkdir /mnt/efi`  
+Mount EFI partition to new susb-directory: `mount [efi partition] /mnt/efi`  
+
+This step looked like this:
 ```
-        mount /dev/sda2 /mnt
-        mkdir -p /mnt/boot/efi
-        mount /dev/sda1 /mnt/boot/efi
+root@archiso ~ # mount /dev/sda2 /mnt
+root@archiso ~ # mkdir /mnt/efi
+root@archiso ~ # mount /dev/sda1 /mnt/efi
 ```
 
-the rest of this document has not been remade yet. It was originally created for my old laptop, and has strange settings with no explanations. Please don't use it
+## The rest of this document is in development. Please don't use it.
+
+
 
 ```
     # default mirrors are already fast, mirror list refinement can be skipped
