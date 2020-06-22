@@ -86,6 +86,3 @@ The configuration file for cpupower is located in /etc/default/cpupower. This co
 Here's a growing list of good general-purpose utilities to install last, if it isn't already installed yet:
 
 neofetch (shows system stats and specs)  
-ethtool (used to configure wake-on-LAN and other network driver/hardware related settings)  
-lsb-release (shows your LSB version)  
-smartmontools (controls and monitors S.M.A.R.T. features on your drives)  
