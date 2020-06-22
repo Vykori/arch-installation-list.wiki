@@ -2,6 +2,8 @@ This was created for my own reference when installing Arch, to remember what my 
 
 This assumes you've already gotten the latest (as of June 2020) Archiso media booted under UEFI (for a UEFI installation of Arch Linux), and other devices connected and working, including your keyboard and an internet connection. This walkthrough starts at the point where your actions will affect the final UEFI installation of Arch Linux.
 
+This interface is where you can type commands to do the tasks you need to install Arch Linux. You can use shift+pageup and shift+pagedown to scroll. When looking through help menus, they may take the whole screen. These can usually be closed by pressing Q (wish I knew this earlier)
+
 # Installation  
 ## System clock  
 updating the system clock and activating the network time synchronization (NTP) service is recommended. This can be done with this command: `timedatectl set-ntp true`  
@@ -138,10 +140,10 @@ At this point, the installation guide is also a simple and fast checklist. You c
 
 https://wiki.archlinux.org/index.php/Installation_guide#Configure_the_system
 
-# The rest of this document is in development. Please don't follow it yet.
+# The rest of this document is in development.
 
 ## Installing and configuring GRUB
-TODO
+TODO https://wiki.archlinux.org/index.php/GRUB#Installation_2
 
 ``` 
     # exit your changeroot:
@@ -150,12 +152,11 @@ TODO
         umount -R /mnt
     # Reboot:
         reboot
-    # While computer is off, unplug USB stick
-    # Press F12 durring bootup to enter boot device selection menu
-    # Select your new Arch installation under "UEFI" section with the arrow keys, then hit enter. You should boot into Arch!
+    # While computer is off, unplug USB stick to avoid booting back into Archiso image
+    # Boot into your new Arch Linux installation!
     # log in by typing "root", then the password you set earlier.
-    # Obtain an IP address on the local network:
-        dhcpcd
+    # Enable the NetworkManager service to obtain internet connection:
+        systemctl enable --now NetworkManager.service
    
 # Making it usable
  
@@ -163,20 +164,19 @@ TODO
         EDITOR=nano visudo
     # uncomment the line that says "%wheel ALL=(ALL) ALL"
     # save changes and exit
-    # Make a new user account (in this example, "nik"):
-        useradd -m -g users -G wheel nik
+    # Make a new user account (in this example, "archie"):
+        useradd -m -g users -G wheel archie
     # update the password for your new user:
-        passwd nik
+        passwd archie
     # log out:
         logout
-    # log in again, but this time with "nik" as the username, and your new user password
-    # obtain an ip on every boot:
-        sudo systemctl enable dhcpcd.service
-    # install *lots* of extra shit (like 861 packages):
-        sudo pacman -S linux-headers nvidia-390xx-dkms xorg plasma sddm kde-applications firefox
-    # wait 15 minutes while it downloads and installs
+    # log in again, but this time with "archie" as the username, and your new user password
+    # disable root login: https://wiki.archlinux.org/index.php/Sudo#Disable_root_login
+    # install your other stuff! Try to do it in smaller batches (40 packages or fewer) so you can read through the available optional dependencies and research/download the ones you need. Otherwise they may be scrolled off the top of the terminal buffer. here's a shortened list of what I prefer to install:
+        sudo pacman -S xorg-server sddm plasma-desktop dolphin konsole firefox
     # enable the display manager on boot:
         sudo systemctl enable sddm.service
     # reboot:
         reboot
+    # after logging in, you can now hopefully 
 ```
