@@ -1,5 +1,6 @@
-TODO: add links to all referenced packages
+TODO: add links to all referenced packages  
 TODO: https://wiki.archlinux.org/index.php/Sudo#Disable_root_login
+TODO: https://wiki.archlinux.org/index.php/Sudo#Editing_files
 
 # Properly setting up your package management
 
