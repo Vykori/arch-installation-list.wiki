@@ -14,7 +14,7 @@ Usually `pacman` will be installing from the official Arch Linux online software
 
 [Enabling the `multilib` repository](https://wiki.archlinux.org/index.php/Official_repositories#Enabling_multilib) is common for personal computers, especially if you intend to download and run games. For instance, the [wiki page describing how to install `steam` on Arch](https://wiki.archlinux.org/index.php/Steam#Installation) notes it is a required step. This is because many games rely on 32-bit software to be installed, but Arch doesn't enable this repository of 32-bit software by default.
 
-Do note that Arch Linux is not a platform that Steam is officially supported on. So it may stop working on Arch, and Steam Support won't help. But the Arch team officially supports this method of installing steam, and it seems pretty reliable ¯\\_(ツ)_/¯
+Do note that Arch Linux is not a platform that Steam is officially supported on. So it may stop working on Arch, and Steam Support won't help. But the Arch team officially supports this method of installing steam, and it seems pretty reliable ¯\\\_(ツ)\_/¯
 
 Also note that the `steam` package only installs the Steam Updater. Then the Steam Updater will continue to install and update your installation of Steam. So your Steam installation will update whenever it wants, you have to use steam configurations to control it. This is a nice way to automatically obtain the official Steam updates without waiting on the Arch community to convert each version of steam to Arch Linux.
 
