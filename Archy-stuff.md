@@ -87,3 +87,4 @@ The configuration file for cpupower is located in /etc/default/cpupower. This co
 Here's a growing list of good general-purpose utilities to install last, if it isn't already installed yet:
 
 neofetch (shows system stats and specs)  
+dosfstools and ntfs-3g for file system support
