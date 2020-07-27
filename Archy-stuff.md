@@ -82,7 +82,7 @@ https://wiki.archlinux.org/index.php/Solid_state_drive#TRIM
 
 The configuration file for cpupower is located in /etc/default/cpupower. This configuration file is read by a bash script in /usr/lib/systemd/scripts/cpupower which is activated by systemd with cpupower.service. You may want to enable cpupower.service to start at boot. 
 
-[tlp] can also be used for cpu performance adjustments, and it's great for laptops that go on and off of battery power. https://wiki.archlinux.org/index.php/TLP
+`[tlp](https://www.archlinux.org/packages/community/any/tlp/)` can be used for dynamic cpu performance adjustments, especially for laptops that go on and off of battery power. https://wiki.archlinux.org/index.php/TLP
 
 ## good packages
 Here's a growing list of good general-purpose utilities to install last, if it isn't already installed yet:
