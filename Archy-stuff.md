@@ -2,6 +2,7 @@ TODO: add links to all referenced packages
 TODO: https://wiki.archlinux.org/index.php/Sudo#Disable_root_login  
 TODO: https://wiki.archlinux.org/index.php/Sudo#Editing_files and https://wiki.archlinux.org/index.php/Sudo#Using_visudo  
 TODO: https://wiki.archlinux.org/index.php/Firefox#KDE/GNOME_integration  
+TODO: add automatic pacman mirror updating script of some kind  
 
 # Properly setting up your package management
 
