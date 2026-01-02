@@ -155,7 +155,7 @@ TODO https://wiki.archlinux.org/index.php/GRUB#Installation_2
         logout
     # log in again, but this time with "archie" as the username, and your new user password
     # disable root login: https://wiki.archlinux.org/index.php/Sudo#Disable_root_login
-    # install your other stuff! Try to do it in smaller batches (40 packages or fewer) so you can read through the available optional dependencies and research/download the ones you need. Otherwise they may be scrolled off the top of the terminal buffer. here's a shortened list of what I prefer to install:
+    # install your other stuff! Here's a shortened list of what I prefer to install. Do look through the optional dependencies:
         sudo pacman -S -needed --noconfirm xorg-server sddm plasma-desktop dolphin konsole firefox | less -FX
     # enable the display manager on boot:
         sudo systemctl enable sddm.service
