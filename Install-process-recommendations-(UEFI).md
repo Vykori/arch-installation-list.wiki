@@ -115,7 +115,7 @@ You can check the result with this command: `less -FX /etc/pacman.d/mirrorlist`
 We will now install the base packages needed for the system to boot on it's own.  
 This can be done by running this: `pacstrap /mnt base linux linux-firmware`
 
-I personally prefer to install many eventually needed packages at this step, to reduce future steps. Here is my version of this command, which installs my preferred tools: `pacstrap /mnt linux linux-firmware base base-devel man-db man-pages texinfo nano grub efibootmgr os-prober networkmanager pacman-contrib`  
+I personally prefer to install many eventually needed packages at this step, to reduce future steps. Here is my version of this command, which installs my preferred tools: `pacstrap /mnt linux linux-firmware base base-devel man-db man-pages texinfo nano grub efibootmgr os-prober bash-completion networkmanager pacman-contrib`  
 Note that networkmanager is installed, but doesn't have it's services enabled yet. Later in the installation process, we will need to enable and start it before our internet connection will work.
 
 ## Configure the system
@@ -156,7 +156,7 @@ TODO https://wiki.archlinux.org/index.php/GRUB#Installation_2
     # log in again, but this time with "archie" as the username, and your new user password
     # disable root login: https://wiki.archlinux.org/index.php/Sudo#Disable_root_login
     # install your other stuff! Here's a shortened list of what I prefer to install. Do look through the optional dependencies:
-        sudo pacman -S -needed --noconfirm xorg-server sddm plasma-desktop dolphin konsole firefox | less -FX
+        sudo pacman -S -needed --noconfirm xorg-server sddm plasma-desktop dolphin konsole discover firefox | less -FX
     # enable the display manager on boot:
         sudo systemctl enable sddm.service
     # reboot:
