@@ -1,27 +1,10 @@
 This was created for my own reference when installing Arch, to remember what my favorite settings were. You can use these settings too, especially if you need examples to help understand the install process. But I'd recommend deciding things for yourself while following the [official installation guide](https://wiki.archlinux.org/index.php/Installation_guide) where possible.
 
-This assumes you've already gotten the latest (as of June 2020) Archiso media booted under UEFI (for a UEFI installation of Arch Linux), and other devices connected and working, including your keyboard and an internet connection. This walkthrough starts at the point where your actions will affect the final UEFI installation of Arch Linux.
+This assumes you've already gotten the latest (as of June 2020) Archiso media booted under UEFI (for a UEFI installation of Arch Linux), and other devices connected and working, including your keyboard and an internet connection.
 
-This interface is where you can type commands to do the tasks you need to install Arch Linux. You can use shift+pageup and shift+pagedown to scroll. When looking through help menus, they may take the whole screen. These can usually be closed by pressing Q (wish I knew this earlier)
+This interface is where you can type commands to do the tasks you need to install Arch Linux. You can use shift+pageup and shift+pagedown to scroll. When looking through help menus, they may take the whole screen. These can usually be closed by pressing Q
 
 # Installation  
-## System clock  
-updating the system clock and activating the network time synchronization (NTP) service is recommended. This can be done with this command: `timedatectl set-ntp true`  
-You can check the status of your time synchronization by running this command: `timedatectl status`
-
-Here's an example of how this step looked for me:  
-```
-root@archiso ~ # timedatectl set-ntp true
-root@archiso ~ # timedatectl status
-               Local time: Sat 2020-06-20 07:24:01 UTC
-           Universal time: Sat 2020-06-20 07:24:01 UTC
-                 RTC time: Sat 2020-06-20 07:24:01 UTC
-                Time Zone: UTC (UTC, +0000)
-System clock synchronized: yes
-              NTP service: active
-          RTC in local TZ: no
-```
-
 
 ## Partitions  
 This reference does not cover disk encryption or other advanced setup topics. If you need those, follow the [installation guide](https://wiki.archlinux.org/index.php/Installation_guide)
