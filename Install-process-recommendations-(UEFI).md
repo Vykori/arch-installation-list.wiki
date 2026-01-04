@@ -71,7 +71,7 @@ mkfs.fat 4.1 (2017-01-24)
 root@archiso ~ # mkfs.ext4 /dev/sda2
 mke2fs 1.45.6 (20-Mar-2020)
 Creating filesystem with 4128768 4k blocks and 1034208 inodes
-Filesystem UUID: blah-blah-blah-I-don't-want-to-type-a-guid-manually
+Filesystem UUID: I-don't-want-to-type-a-uuid-manually
 superblock backup stored on blocks:
         [bunch of numbers]
 
@@ -81,17 +81,16 @@ Writing superblocks and filesystem accounting information: done
 ```
 
 ## Mount the partitions.
-This can be done with the following commands, but you may choose to use different locations.
+This may not be the same if you have chosen a different setup. See [Example layouts](https://wiki.archlinux.org/title/Partitioning#Example_layouts) and [EFI system partition](https://wiki.archlinux.org/title/EFI_system_partition) for more info.
 
 Mount main filesystem partition: `mount [filesystem partition] /mnt`  
-Create EFI sub-directory: `mkdir /mnt/efi`  
-Mount EFI partition to new susb-directory: `mount [efi partition] /mnt/efi`  
+Create EFI sub-directory: `mkdir /mnt/boot`  
+Mount EFI partition to new susb-directory: `mount --mkdir [efi partition] /mnt/boot`  
 
 This step looked like this for me:
 ```
 root@archiso ~ # mount /dev/sda2 /mnt
-root@archiso ~ # mkdir /mnt/efi
-root@archiso ~ # mount /dev/sda1 /mnt/efi
+root@archiso ~ # mount --mkdir /dev/sda1 /mnt/boot
 ```
 
 ## Pacman Mirrors
