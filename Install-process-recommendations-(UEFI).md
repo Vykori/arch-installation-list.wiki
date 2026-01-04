@@ -119,10 +119,24 @@ At this point, the installation guide is also a simple and fast checklist. You c
 
 https://wiki.archlinux.org/index.php/Installation_guide#Configure_the_system
 
+```
+genfstab -U /mnt >> /mnt/etc/fstab
+arch-chroot /mnt
+ln -sf /usr/share/zoneinfo/Area/Location /etc/localtime
+hwclock --systohc
+nano /etc/locale.gen
+locale-gen
+echo 'LANG=en_US.UTF-8' >> /etc/locale.conf
+echo 'KEYMAP=us' >> /etc/vconsole.conf
+
 # The rest of this document is in development.
 
 ## Installing and configuring GRUB
 TODO https://wiki.archlinux.org/index.php/GRUB#Installation_2
+```bash
+grub-install --target=x86_64-efi --efi-directory=esp --bootloader-id=GRUB
+grub-mkconfig -o /boot/grub/grub.cfg
+```
 
 ``` 
     # exit your changeroot:
