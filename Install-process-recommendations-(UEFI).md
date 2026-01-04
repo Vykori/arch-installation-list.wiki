@@ -66,7 +66,7 @@ root@archiso ~ # fdisk /dev/sda -l
 Device       Start     End   Sectors  Size Type
 /dev/sda1     2048  1050623  1048576  512M EFI System
 /dev/sda2  1050624 34084894 33034271 15.8G Linux filesystem
-root@archiso ~ # mkfs.fat -F32 -n BOOT /dev/sda1
+root@archiso ~ # mkfs.fat -F 32 /dev/sda1
 mkfs.fat 4.1 (2017-01-24)
 root@archiso ~ # mkfs.ext4 /dev/sda2
 mke2fs 1.45.6 (20-Mar-2020)
