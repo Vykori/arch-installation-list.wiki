@@ -119,15 +119,20 @@ At this point, the installation guide is also a simple and fast checklist. You c
 
 https://wiki.archlinux.org/index.php/Installation_guide#Configure_the_system
 
+As of January 2026, following the process looks something like this:
 ```
-genfstab -U /mnt >> /mnt/etc/fstab
-arch-chroot /mnt
-ln -sf /usr/share/zoneinfo/Area/Location /etc/localtime
-hwclock --systohc
-nano /etc/locale.gen
-locale-gen
-echo 'LANG=en_US.UTF-8' >> /etc/locale.conf
-echo 'KEYMAP=us' >> /etc/vconsole.conf
+root@archiso ~ # genfstab -U /mnt >> /mnt/etc/fstab
+root@archiso ~ # arch-chroot /mnt
+root@archiso ~ # ln -sf /usr/share/zoneinfo/Area/Location /etc/localtime
+root@archiso ~ # hwclock --systohc
+root@archiso ~ # nano /etc/locale.gen
+root@archiso ~ # locale-gen
+root@archiso ~ # echo 'LANG=en_US.UTF-8' >> /etc/locale.conf
+root@archiso ~ # echo 'KEYMAP=us' >> /etc/vconsole.conf
+root@archiso ~ # echo 'archlinux' >> /etc/hostname
+root@archiso ~ # mkinitcpio -P
+root@archiso ~ # passwd
+```
 
 # The rest of this document is in development.
 
