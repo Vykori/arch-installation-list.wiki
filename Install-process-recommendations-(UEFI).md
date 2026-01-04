@@ -102,7 +102,7 @@ You can later restore your backup, if anything goes wrong, with this command: `c
 The command described below requires the `rankmirrors` command, from the `pacman-contrib` package. It can be installed with this command: `pacman -Sy pacman-contrib`  
 If this command causes issues, especially if your archiso is not the latest version, consider performing a full system upgrade with this command: `pacman -Syyu`
 
-This command (when run as root) will automatically fetch and start using the 5 fastest available mirrors in the US that support HTTPS: `curl -s "https://archlinux.org/mirrorlist/?country=US&protocol=https&use_mirror_status=on" | sed -e 's/^#Server/Server/' -e '/^#/d' | rankmirrors -n 5 - > /etc/pacman.d/mirrorlist`  
+This command (when run as root) will automatically fetch and start using the 5 fastest available mirrors in the US that support HTTPS: `curl -s 'https://archlinux.org/mirrorlist/?country=US&protocol=https&use_mirror_status=on' | sed -e 's/^#Server/Server/' -e '/^#/d' | rankmirrors -n 5 - > /etc/pacman.d/mirrorlist`  
 It may take a moment to run this command, because `rankmirrors` needs to test the speed of multiple servers.
 
 You can check the result with this command: `less -FX /etc/pacman.d/mirrorlist`  
