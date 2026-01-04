@@ -133,12 +133,12 @@ TODO https://wiki.archlinux.org/index.php/GRUB#Installation_2
         reboot
     # While computer is off, unplug USB stick to avoid booting back into Archiso image
     # Boot into your new Arch Linux installation!
-    # log in by typing "root", then the password you set earlier.
-    # Enable the NetworkManager service to obtain internet connection:
-        systemctl enable --now NetworkManager.service
    
 # Making it usable
  
+    # log in by typing "root", then the password you set earlier.
+    # Enable the NetworkManager service to obtain internet connection:
+        systemctl enable --now NetworkManager.service
     # allow the group "wheel" to use the "sudo" command:
         EDITOR=nano visudo
     # uncomment the line that says "%wheel ALL=(ALL) ALL"
@@ -151,6 +151,8 @@ TODO https://wiki.archlinux.org/index.php/GRUB#Installation_2
         logout
     # log in again, but this time with "archie" as the username, and your new user password
     # disable root login: https://wiki.archlinux.org/index.php/Sudo#Disable_root_login
+        sudo passwd -dl root
+        sudo usermod --expiredate 1 root
     # install your other stuff! Here's a shortened list of what I prefer to install. Do look through the optional dependencies:
         sudo pacman -S -needed --noconfirm xorg-server sddm plasma-desktop dolphin konsole discover firefox | less -FX
     # enable the display manager on boot:
