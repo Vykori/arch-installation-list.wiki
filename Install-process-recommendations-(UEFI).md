@@ -172,9 +172,9 @@ grub-mkconfig -o /boot/grub/grub.cfg
         sudo passwd -dl root
         sudo usermod --expiredate 1 root
     # install your other stuff! Here's a shortened list of what I prefer to install. Do look through the optional dependencies:
-        sudo pacman -S -needed --noconfirm xorg-server sddm plasma-desktop dolphin konsole discover firefox | less -FX
+        sudo pacman -S -needed --noconfirm xorg-server plasma-login-manager plasma-desktop dolphin konsole discover firefox | less -FX
     # enable the display manager on boot:
-        sudo systemctl enable sddm.service
+        sudo systemctl enable plasmalogin.service
     # reboot:
         reboot
     # after logging in, you can now hopefully 
