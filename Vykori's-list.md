@@ -77,3 +77,10 @@ sudo pacman -S --asdeps --needed calf lsp-plugins-lv2 zam-plugins-lv2
 sudo pacman -S --needed micro xclip easyeffects
 paru -S --needed proton-ge-custom-rtsp-bin
 ```
+
+virt-manager
+```bash
+sudo pacman -S virt-manager swtpm
+sudo pacman -S --asdeps dnsmasq qemu-base qemu-desktop
+sudo systemctl enable --now libvirtd.socket libvirtd.service
+```
