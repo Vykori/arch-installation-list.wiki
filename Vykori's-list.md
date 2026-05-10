@@ -38,3 +38,8 @@ monitor.alsa.rules = [
 ]
 EOF
 ```
+
+install random apps I like
+```bash
+pacman -S --needed micro xclip
+```
