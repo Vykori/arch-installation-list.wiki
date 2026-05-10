@@ -21,7 +21,10 @@ sudo pacman -S jre-openjdk jre21-openjdk jre17-openjdk jre11-openjdk jre8-openjd
 
 lower latency audio
 ```bash
-mkdir -p ~/.config/wireplumber/wireplumber.conf.d/ && cat > ~/.config/wireplumber/wireplumber.conf.d/50-alsa-config.conf <<EOF
+mkdir -p ~/.config/wireplumber/wireplumber.conf.d/
+FILE="$HOME/.config/wireplumber/wireplumber.conf.d/50-alsa-config.conf"
+[ -f "$FILE" ] && mv "$FILE" "$FILE.bak"
+cat > $FILE << 'EOF'
 monitor.alsa.rules = [
   {
     matches = [
@@ -38,6 +41,7 @@ monitor.alsa.rules = [
   }
 ]
 EOF
+systemctl --user restart wireplumber
 ```
 
 add color to various terminal apps
