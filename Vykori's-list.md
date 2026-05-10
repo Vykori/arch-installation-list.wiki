@@ -2,15 +2,15 @@ Vykori's personal configuration preferences and such
 
 Nvidia deps
 ```bash
-sudo pacman -S --needed --noconfirm nvidia-open nvidia-utils cuda
-sudo pacman -S --asdeps --noconfirm nvidia-settings opencl-nvidia
+sudo pacman -S --needed nvidia-open nvidia-utils cuda
+sudo pacman -S --asdeps --needed nvidia-settings opencl-nvidia
 ```
 
 KDE Plasma and associated recommended apps from that ecosystem
 ```bash
-sudo pacman -S --needed --asdeps --noconfirm pipewire-jack qt6-multimedia-ffmpeg gnu-free-fonts ttf-liberation
-sudo pacman -S --needed --noconfirm plasma-login-manager plasma-desktop kdeplasma-addons dolphin kwallet-pam kde-gtk-config plasma-systemmonitor konsole discover fwupd firewall-config firewall-applet bluedevil filelight flatpak ark spectacle kate gwenview
-sudo pacman -S --needed --asdeps --noconfirm plasma-nm plasma-pa kscreen kwalletmanager drkonqi kinfocenter plasma-disks power-profiles-daemon dolphin-plugins ffmpegthumbs kdenetwork-filesharing kdf kio-admin kompare breeze-gtk breeze5 kdegraphics-thumbnailers qt6-imageformats qt6-svg libavif libheif libopenraw libwmf libjxl libraw openjpeg2 openexr poppler-data catdoc libappimage plasma-keyboard samba perl-file-mimeinfo libblockdev libblockdev-btrfs libblockdev-dm libblockdev-lvm libblockdev-mdraid libblockdev-mpath libblockdev-nvdimm libblockdev-nvme btrfs-progs dosfstools exfatprogs f2fs-tools nilfs-utils ntfs-3g udftools xfsprogs udisks2-btrfs udisks2-lvm2 arj lrzip lzop 7zip unarchiver unrar tesseract-data-eng
+sudo pacman -S --needed --asdeps pipewire-jack qt6-multimedia-ffmpeg gnu-free-fonts ttf-liberation
+sudo pacman -S --needed plasma-login-manager plasma-desktop kdeplasma-addons dolphin kwallet-pam kde-gtk-config plasma-systemmonitor konsole discover fwupd firewall-config firewall-applet bluedevil filelight flatpak ark spectacle kate gwenview
+sudo pacman -S --needed --asdeps plasma-nm plasma-pa kscreen kwalletmanager drkonqi kinfocenter plasma-disks power-profiles-daemon dolphin-plugins ffmpegthumbs kdenetwork-filesharing kdf kio-admin kompare breeze-gtk breeze5 kdegraphics-thumbnailers qt6-imageformats qt6-svg libavif libheif libopenraw libwmf libjxl libraw openjpeg2 openexr poppler-data catdoc libappimage plasma-keyboard samba perl-file-mimeinfo libblockdev libblockdev-btrfs libblockdev-dm libblockdev-lvm libblockdev-mdraid libblockdev-mpath libblockdev-nvdimm libblockdev-nvme btrfs-progs dosfstools exfatprogs f2fs-tools nilfs-utils ntfs-3g udftools xfsprogs udisks2-btrfs udisks2-lvm2 arj lrzip lzop 7zip unarchiver unrar tesseract-data-eng
 sudo systemctl enable --now plasmalogin.service firewalld.service paccache.timer fstrim.timer
 ```
 
