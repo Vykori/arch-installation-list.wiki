@@ -1,12 +1,12 @@
-Vykori's personal configuration preferences and such
+## Vykori's personal configuration preferences and such
 
-Nvidia deps
+### Nvidia deps
 ```bash
 sudo pacman -S --needed nvidia-open nvidia-utils cuda
 sudo pacman -S --asdeps --needed nvidia-settings opencl-nvidia
 ```
 
-KDE Plasma and associated recommended apps from that ecosystem
+### KDE Plasma and associated recommended apps from that ecosystem
 ```bash
 sudo pacman -S --needed --asdeps pipewire-jack qt6-multimedia-ffmpeg gnu-free-fonts ttf-liberation
 sudo pacman -S --needed plasma-login-manager plasma-desktop kdeplasma-addons dolphin kwallet-pam kde-gtk-config plasma-systemmonitor konsole discover fwupd firewall-config firewall-applet bluedevil filelight flatpak ark spectacle kate gwenview
@@ -14,12 +14,12 @@ sudo pacman -S --needed --asdeps plasma-nm plasma-pa kscreen kwalletmanager drko
 sudo systemctl enable --now plasmalogin.service firewalld.service paccache.timer fstrim.timer
 ```
 
-Java versions that are utilized by different versions of Minecraft
+### Java versions that are utilized by different versions of Minecraft
 ```bash
 sudo pacman -S jre-openjdk jre21-openjdk jre17-openjdk jre11-openjdk jre8-openjdk
 ```
 
-lower latency audio
+### lower latency audio
 ```bash
 mkdir -p ~/.config/wireplumber/wireplumber.conf.d/
 FILE="$HOME/.config/wireplumber/wireplumber.conf.d/50-alsa-config.conf"
@@ -44,7 +44,7 @@ EOF
 systemctl --user restart wireplumber
 ```
 
-add color to various terminal apps
+### add color to various terminal apps
 ```bash
 sudo sed -i.bak1 's/^#Color$/Color/' /etc/pacman.conf
 cat >> ~/.bashrc << 'EOF'
@@ -57,7 +57,7 @@ export LESS="--RAW-CONTROL-CHARS --use-color"
 EOF
 ```
 
-more history in terminal
+### more history in terminal
 ```bash
 cat >> ~/.bashrc << 'EOF'
 
@@ -67,7 +67,7 @@ HISTFILESIZE=10000
 EOF
 ```
 
-install steam
+### install steam
 ```bash
 sudo sed -i.bak2 '/#\[multilib\]/,/#Include = \/etc\/pacman.d\/mirrorlist/ s/^#//' /etc/pacman.conf # enables downloading 32-bit software through pacman
 sudo pacman -Syu -asdeps --needed lib32-nvidia-utils lib32-mesa ttf-liberation # prerequisites needed by steam. installing first to avoid prompting the user with a confusing choice
@@ -77,14 +77,14 @@ sudo pacman -S --needed steam gamemode lib32-gamemode # gamemode allows games to
 sudo usermod -aG gamemode $USER # adding the user to the user group that Arch sets up to allow the gamemode user daemon to change CPU governor or the niceness of processes
 ```
 
-install random apps I like
+### install random apps I like
 ```bash
 sudo pacman -S --needed micro xclip easyeffects krunner yakuake
 sudo pacman -S --asdeps --needed calf lsp-plugins-lv2 zam-plugins-lv2
 paru -S --needed proton-ge-custom-rtsp-bin
 ```
 
-virt-manager
+### virt-manager
 ```bash
 sudo pacman -S --needed virt-manager swtpm
 sudo pacman -S --asdeps --needed dnsmasq qemu-base qemu-desktop
