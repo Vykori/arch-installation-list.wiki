@@ -48,7 +48,7 @@ install steam
 ```bash
 sudo sed -i.bak '/#\[multilib\]/,/#Include = \/etc\/pacman.d\/mirrorlist/ s/^#//' /etc/pacman.conf # enables downloading 32-bit software through pacman
 sudo pacman -Syyu -asdeps lib32-nvidia-utils lib32-mesa # prerequisites needed by steam. installing first to avoid prompting the user with a confusing choice
-echo "vm.max_map_count = 2147483642" | sudo tee -a /etc/sysctl.d/80-gamecompatibility.conf > /dev/null
-sudo sysctl -p /etc/sysctl.d/80-gamecompatibility.conf
+echo "vm.max_map_count = 2147483642" | sudo tee -a /etc/sysctl.d/80-gamecompatibility.conf > /dev/null # https://wiki.archlinux.org/title/Gaming#Increase_vm.max_map_count
+sudo sysctl -p /etc/sysctl.d/80-gamecompatibility.conf # enabling the new compatibility setting from above
 sudo pacman -S steam
 ```
