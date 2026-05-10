@@ -47,7 +47,7 @@ systemctl --user restart wireplumber
 add color to various terminal apps
 ```bash
 sudo sed -i.bak1 's/^#Color$/Color/' /etc/pacman.conf
-cat >> ~/.bashrc <<EOF
+cat >> ~/.bashrc << 'EOF'
 
 # Enable terminal colors
 alias diff='diff --color=auto'
@@ -59,7 +59,7 @@ EOF
 
 more history in terminal
 ```bash
-cat > ~/.bashrc <<EOF
+cat >> ~/.bashrc << 'EOF'
 
 # More history
 HISTSIZE=5000
