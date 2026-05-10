@@ -48,8 +48,14 @@ alias diff='diff --color=auto'
 alias grep='grep --color=auto'
 alias ls='ls --color=auto'
 export LESS="--RAW-CONTROL-CHARS --use-color"
+EOF
+```
 
-# more history
+more history in terminal
+```bash
+cat > ~/.bashrc <<EOF
+
+# More history
 HISTSIZE=5000
 HISTFILESIZE=10000
 EOF
