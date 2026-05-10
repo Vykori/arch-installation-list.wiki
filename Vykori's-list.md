@@ -1,0 +1,40 @@
+Vykori's personal configuration preferences and such
+
+Nvidia deps
+```bash
+sudo pacman -S --needed --noconfirm nvidia-open nvidia-utils cuda && sudo pacman -S --asdeps --noconfirm nvidia-settings opencl-nvidia
+```
+
+KDE Plasma and associated recommended apps from that ecosystem
+```bash
+sudo pacman -S --needed --asdeps --noconfirm pipewire-jack qt6-multimedia-ffmpeg gnu-free-fonts ttf-liberation
+sudo pacman -S --needed --noconfirm plasma-login-manager plasma-desktop kdeplasma-addons dolphin kwallet-pam kde-gtk-config plasma-systemmonitor konsole discover fwupd firewall-config firewall-applet bluedevil filelight flatpak ark spectacle kate gwenview
+sudo pacman -S --needed --asdeps --noconfirm plasma-nm plasma-pa kscreen kwalletmanager drkonqi kinfocenter plasma-disks power-profiles-daemon dolphin-plugins ffmpegthumbs kdenetwork-filesharing kdf kio-admin kompare breeze-gtk breeze5 kdegraphics-thumbnailers qt6-imageformats qt6-svg libavif libheif libopenraw libwmf libjxl libraw openjpeg2 openexr poppler-data catdoc libappimage plasma-keyboard samba perl-file-mimeinfo libblockdev libblockdev-btrfs libblockdev-dm libblockdev-lvm libblockdev-mdraid libblockdev-mpath libblockdev-nvdimm libblockdev-nvme btrfs-progs dosfstools exfatprogs f2fs-tools nilfs-utils ntfs-3g udftools xfsprogs udisks2-btrfs udisks2-lvm2 arj lrzip lzop 7zip unarchiver unrar tesseract-data-eng
+sudo systemctl enable --now plasmalogin.service firewalld.service paccache.timer fstrim.timer
+```
+
+Java versions that are utilized by different versions of Minecraft
+```bash
+sudo pacman -S jre-openjdk jre21-openjdk jre17-openjdk jre11-openjdk jre8-openjdk
+```
+
+lower latency audio
+```bash
+mkdir -p ~/.config/wireplumber/wireplumber.conf.d/ && cat > ~/.config/wireplumber/wireplumber.conf.d/50-alsa-config.conf <<EOF
+monitor.alsa.rules = [
+  {
+    matches = [
+      {
+        node.name = "~alsa_output.*"
+      }
+    ]
+    actions = {
+      update-props = {
+        api.alsa.period-size   = 128
+        api.alsa.headroom      = 0
+      }
+    }
+  }
+]
+EOF
+```
