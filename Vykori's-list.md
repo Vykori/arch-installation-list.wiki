@@ -41,5 +41,5 @@ EOF
 
 install random apps I like
 ```bash
-pacman -S --needed micro xclip
+sudo pacman -S --needed micro xclip
 ```
