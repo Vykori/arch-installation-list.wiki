@@ -124,7 +124,7 @@ root@archiso ~ # genfstab -U /mnt >> /mnt/etc/fstab
 root@archiso ~ # arch-chroot /mnt
 root@archiso ~ # ln -sf /usr/share/zoneinfo/Area/Location /etc/localtime
 root@archiso ~ # hwclock --systohc
-root@archiso ~ # nano /etc/locale.gen
+root@archiso ~ # micro /etc/locale.gen
 root@archiso ~ # locale-gen
 root@archiso ~ # echo 'LANG=en_US.UTF-8' >> /etc/locale.conf
 root@archiso ~ # echo 'KEYMAP=us' >> /etc/vconsole.conf
@@ -158,7 +158,7 @@ grub-mkconfig -o /boot/grub/grub.cfg
     # Enable the NetworkManager service to obtain internet connection:
         systemctl enable --now NetworkManager.service
     # allow the group "wheel" to use the "sudo" command:
-        EDITOR=nano visudo
+        EDITOR=micro visudo
     # uncomment the line that says "%wheel ALL=(ALL) ALL"
     # save changes and exit
     # Make a new user account (in this example, "archie"):
