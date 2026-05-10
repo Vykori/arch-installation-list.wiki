@@ -39,6 +39,22 @@ monitor.alsa.rules = [
 EOF
 ```
 
+add color to various terminal apps
+```bash
+cat > ~/.bashrc <<EOF
+
+# Enable terminal colors
+alias diff='diff --color=auto'
+alias grep='grep --color=auto'
+alias ls='ls --color=auto'
+export LESS="--RAW-CONTROL-CHARS --use-color"
+
+# more history
+HISTSIZE=5000
+HISTFILESIZE=10000
+EOF
+```
+
 install random apps I like
 ```bash
 sudo pacman -S --needed micro xclip
