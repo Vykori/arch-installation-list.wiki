@@ -46,7 +46,7 @@ sudo pacman -S --needed micro xclip
 
 install steam
 ```bash
-sudo sed -i.bak 's/^#Color/Color/; /#\[multilib\]/,/#Include = \/etc\/pacman.d\/mirrorlist/ s/^#//' /etc/pacman.conf
+sudo sed -i.bak '/#\[multilib\]/,/#Include = \/etc\/pacman.d\/mirrorlist/ s/^#//' /etc/pacman.conf
 sudo pacman -Syyu -asdeps lib32-nvidia-utils lib32-mesa
 sudo pacman -S steam
 ```
