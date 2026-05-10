@@ -2,7 +2,8 @@ Vykori's personal configuration preferences and such
 
 Nvidia deps
 ```bash
-sudo pacman -S --needed --noconfirm nvidia-open nvidia-utils cuda && sudo pacman -S --asdeps --noconfirm nvidia-settings opencl-nvidia
+sudo pacman -S --needed --noconfirm nvidia-open nvidia-utils cuda
+sudo pacman -S --asdeps --noconfirm nvidia-settings opencl-nvidia
 ```
 
 KDE Plasma and associated recommended apps from that ecosystem
