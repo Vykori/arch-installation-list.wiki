@@ -79,8 +79,9 @@ sudo usermod -aG gamemode $USER # adding the user to the user group that Arch se
 
 ### install random apps I like
 ```bash
-sudo pacman -S --needed micro xclip easyeffects krunner yakuake fastfetch
+sudo pacman -S --needed micro xclip easyeffects krunner yakuake fastfetch btop
 sudo pacman -S --asdeps --needed calf lsp-plugins-lv2 zam-plugins-lv2
+yay -S --needed proton-ge-custom-rtsp-bin
 paru -S --needed proton-ge-custom-rtsp-bin
 ```
 
