@@ -85,9 +85,14 @@ yay -S --needed proton-ge-custom-rtsp-bin
 paru -S --needed proton-ge-custom-rtsp-bin
 ```
 
-### virt-manager
+### installing virt-manager
 ```bash
 sudo pacman -S --needed virt-manager swtpm
 sudo pacman -S --asdeps --needed dnsmasq qemu-base qemu-desktop
 sudo systemctl enable --now libvirtd.socket libvirtd.service
+```
+
+### extra features for arch-linux guests inside a QEMU virtual machine in virt-manager
+```bash
+sudo pacman -S --needed qemu-guest-agent spice-vdagent virtiofsd
 ```
