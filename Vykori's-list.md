@@ -96,3 +96,4 @@ sudo systemctl enable --now libvirtd.socket libvirtd.service
 ```bash
 sudo pacman -S --needed qemu-guest-agent spice-vdagent virtiofsd
 ```
+also enable shared memory in vm's memory settings
